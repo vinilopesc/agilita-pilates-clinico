@@ -43,5 +43,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-# TODO quando o domínio for definido: adicionar a linha abaixo e publicar sitemap.xml
-# Sitemap: https://DOMINIO/sitemap.xml
+Sitemap: https://www.agilitapilatesclinico.com.br/sitemap.xml
