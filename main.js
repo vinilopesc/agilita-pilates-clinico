@@ -59,5 +59,58 @@ if ("IntersectionObserver" in window) {
   items.forEach((el) => el.classList.add("is-visible"));
 }
 
+// Carrossel do espaço
+document.querySelectorAll("[data-carousel]").forEach((root) => {
+  const track = root.querySelector("[data-carousel-track]");
+  const slides = [...track.children];
+  const prev = root.querySelector("[data-carousel-prev]");
+  const next = root.querySelector("[data-carousel-next]");
+  const dotsWrap = root.querySelector("[data-carousel-dots]");
+  const offset = (i) => slides[i].offsetLeft - slides[0].offsetLeft;
+  const maxScroll = () => track.scrollWidth - track.clientWidth;
+  let dots = [];
+  // Um ponto por posição de rolagem: depende de quantas fotos cabem na tela
+  const build = () => {
+    const perView = Math.max(1, Math.round(track.clientWidth / slides[0].getBoundingClientRect().width));
+    const pages = Math.max(1, slides.length - perView + 1);
+    if (dots.length === pages) return;
+    dotsWrap.replaceChildren();
+    dots = Array.from({ length: pages }, (_, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "carousel-dot";
+      b.setAttribute("aria-label", `Ir para a foto ${i + 1}`);
+      b.addEventListener("click", () => track.scrollTo({ left: offset(i), behavior: "smooth" }));
+      dotsWrap.appendChild(b);
+      return b;
+    });
+  };
+  const current = () => {
+    if (track.scrollLeft >= maxScroll() - 2) return dots.length - 1;
+    let best = 0;
+    for (let i = 1; i < dots.length; i++) {
+      if (Math.abs(offset(i) - track.scrollLeft) < Math.abs(offset(best) - track.scrollLeft)) best = i;
+    }
+    return best;
+  };
+  const update = () => {
+    build();
+    const c = current();
+    dots.forEach((d, i) => (i === c ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= maxScroll() - 2;
+  };
+  const step = (dir) => track.scrollBy({ left: dir * (slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0)), behavior: "smooth" });
+  prev.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+  });
+  track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener("resize", update, { passive: true });
+  update();
+});
+
 // Ano no rodapé
 document.querySelector("[data-year]").textContent = new Date().getFullYear();
