@@ -16,7 +16,10 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <meta property="og:title" content="Agilità Pilates Clínico" />
   <meta property="og:description" content="Pilates clínico e fisioterapia em Montes Claros (MG), com aulas conduzidas por fisioterapeutas." />
-  <meta property="og:image" content="assets/img/og-logo.png" />
+  <meta property="og:image" content="https://www.agilitapilatesclinico.com.br/assets/img/og-logo.png" />
+  <meta property="og:url" content="https://www.agilitapilatesclinico.com.br/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://www.agilitapilatesclinico.com.br/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
 
@@ -184,6 +187,18 @@
   ]
 }
   </script>
+  <!-- Google Ads: conversão "Contato" no clique do WhatsApp -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18316832448"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18316832448');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+    if (a) gtag('event', 'conversion', {'send_to': 'AW-18316832448/XNu7CLyjir4dEMDdkp5E'});
+  });
+  </script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -226,6 +241,7 @@
           <ul class="hero-facts">
             <li><strong>Fisioterapeutas</strong><span>em todas as aulas</span></li>
             <li><strong>Avaliação</strong><span>antes de começar</span></li>
+            <li><strong>Até 3 alunos</strong><span>por turma</span></li>
             <li><strong>2x ou 3x</strong><span>por semana</span></li>
           </ul>
         </div>
@@ -268,7 +284,7 @@
             <div class="service-body">
               <span class="service-num">01</span>
               <h3>Avaliação inicial</h3>
-              <p>O primeiro passo. Entendemos seu histórico, postura e limitações para definir o plano de aulas ideal.</p>
+              <p>O primeiro passo. Entendemos seu histórico, postura e limitações para definir o plano de aulas ideal. A avaliação e a aula experimental acontecem no mesmo dia.</p>
             </div>
           </article>
           <article class="service reveal">
