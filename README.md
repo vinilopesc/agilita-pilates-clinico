@@ -5,7 +5,7 @@ Site institucional (one-page) da **Agilità Pilates Clínico**, construído a pa
 ## Stack
 
 HTML + CSS + JavaScript puros, sem etapa de build. Pode ser hospedado em qualquer serviço de site estático (Vercel, Netlify, GitHub Pages).
-
+ 
 ```
 index.html        Estrutura e conteúdo da página
 styles.css        Estilos, tokens de cor e responsividade
