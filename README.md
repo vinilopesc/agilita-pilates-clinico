@@ -18,7 +18,7 @@ assets/
   img/            Fotos otimizadas em WebP
 ```
 
-## Rodar localmente
+## Rodar localmente 
 
 ```bash
 python -m http.server 5173
