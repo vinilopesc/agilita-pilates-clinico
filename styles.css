@@ -362,6 +362,9 @@ p { margin: 0 0 1em; }
 .logo-footer { width: 200px; margin-bottom: 1rem; }
 .site-footer p { margin: 0; font-size: 0.9rem; }
 .site-footer .small { font-size: 0.78rem; opacity: 0.75; }
+.site-footer .powered { margin-top: 0.8rem; }
+.site-footer .powered a { color: var(--leaf); font-weight: 600; text-decoration: none; text-underline-offset: 3px; }
+.site-footer .powered a:hover, .site-footer .powered a:focus-visible { text-decoration: underline; }
 
 /* ---------- WhatsApp flutuante ---------- */
 /* Dinâmico: muda de cor conforme o fundo da seção atrás dele (main.js
