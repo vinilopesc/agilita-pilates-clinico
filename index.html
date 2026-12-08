@@ -10,6 +10,7 @@
   })(window,document,'script','dataLayer','GTM-KHKQCDM7');</script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="format-detection" content="telephone=no" />
   <title>Agilità Pilates Clínico | Pilates e Fisioterapia em Montes Claros</title>
   <meta name="description" content="Pilates clínico em Montes Claros (MG) com aulas conduzidas por fisioterapeutas. Avaliação inicial, fisioterapia pélvica e liberação miofascial no bairro Augusta Mota. Agende pelo WhatsApp." />
   <meta name="theme-color" content="#8D9283" />
@@ -199,10 +200,14 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'AW-18316832448');
-  document.addEventListener('click', function (e) {
+  function conversaoWhats(e) {
+    // auxclick: só o botão do meio (abre em nova aba); o direito não conta
+    if (e.type === 'auxclick' && e.button !== 1) return;
     var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
     if (a) gtag('event', 'conversion', {'send_to': 'AW-18316832448/XNu7CLyjir4dEMDdkp5E'});
-  });
+  }
+  document.addEventListener('click', conversaoWhats);
+  document.addEventListener('auxclick', conversaoWhats);
   </script>
 </head>
 <body>
@@ -470,7 +475,7 @@
         <header class="reveal">
           <p class="eyebrow">Perguntas frequentes</p>
           <h2>Dúvidas sobre pilates clínico e fisioterapia</h2>
-          <p>Não encontrou sua dúvida? <a href="https://wa.me/5538998138268" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a>.</p>
+          <p>Não encontrou sua dúvida? <a href="https://wa.me/5538998138268?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Fale com a gente no WhatsApp</a>.</p>
         </header>
         <div class="faq-list">
           <details class="faq-item reveal">
@@ -525,7 +530,7 @@
           <ul class="contact-list">
             <li>
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whats"></use></svg>
-              <a href="https://wa.me/5538998138268" target="_blank" rel="noopener">(38) 99813-8268</a>
+              <a href="https://wa.me/5538998138268?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">(38) 99813-8268</a>
             </li>
             <li>
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-insta"></use></svg>
